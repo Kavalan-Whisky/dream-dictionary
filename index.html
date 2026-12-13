@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>夢境解析字典｜傳統民俗 × 現代心理視角</title>
+<meta name="description" content="150+ 夢境關鍵字字典：動物、人物、自然、物品、動作、身體、場所、食物，附傳統民俗說法與現代心理反思視角。">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(170deg,#0b1026,#1d2a52 60%,#3a2a5e);color:#eef0ff;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:20px 16px 40px}
+h1{text-align:center;font-size:1.9rem;margin:.2em 0}.sub{text-align:center;color:#b9c2e8;margin:0 0 14px}
+.warn{background:#fff3cd;color:#664d03;border:2px solid #e6c34a;border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.6;margin-bottom:16px}
+.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px;margin-bottom:16px}
+input{width:100%;padding:13px;border-radius:12px;border:1px solid #8fa0d8;font-size:1.1rem;background:#fff;color:#1c2440}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{cursor:pointer;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#eef0ff;border-radius:999px;padding:7px 14px;font-size:.95rem}
+.chip.on{background:#ffd970;color:#3a2a03;border-color:#ffd970;font-weight:800}
+button{cursor:pointer;border:0;border-radius:999px;padding:11px 18px;font-weight:800;background:linear-gradient(90deg,#ffd970,#f0a35e);color:#3a2103;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{background:#fff;color:#1c2440;border-radius:14px;padding:12px;cursor:pointer;text-align:left;border:0;margin:0;font-weight:400;width:100%}
+.item b{font-size:1.15rem}.item small{color:#5a648a;display:block;margin-top:4px;line-height:1.5}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.8rem;font-weight:800}
+.good{background:#d3f2d8;color:#14532d}.bad{background:#fbd9d9;color:#7f1d1d}.mid{background:#fdeec9;color:#7a5200}
+#detail{display:none}#detail h2{margin:.1em 0}
+.rel button{margin:4px 4px 0 0;padding:7px 13px;background:rgba(255,255,255,.14);color:#eef0ff;border:1px solid rgba(255,255,255,.35)}
+.muted{color:#b9c2e8;font-size:.92rem;line-height:1.7}
+footer{text-align:center;color:#aab4dd;font-size:.85rem;line-height:1.8;margin-top:24px}
+.hist button{margin:4px 4px 0 0;padding:6px 12px;background:rgba(255,255,255,.12);color:#eef0ff;border:1px solid rgba(255,255,255,.3);font-weight:600}
+</style></head><body><div class="wrap">
+<h1>🌙 夢境解析字典</h1>
+<p class="sub">傳統民俗說法 × 現代心理反思視角</p>
+<div class="warn">⚠️ 夢境解析為娛樂與自我反思用途，非心理診斷；若夢境持續困擾你的睡眠或情緒，請諮詢專業人員（心理師／醫師）。</div>
+
+<div class="card">
+<input id="q" placeholder="🔍 搜尋夢境關鍵字，例：蛇、掉牙、飛翔、考試…" autocomplete="off">
+<div class="chips" id="chips"></div>
+<button id="random">🎲 隨機抽一個夢</button>
+<span class="muted" id="count"></span>
+<div class="hist" id="history"></div>
+<div class="hist" id="favs"></div>
+</div>
+
+<div class="card" id="detail"></div>
+<div class="grid" id="list"></div>
+<p class="muted center" id="empty" style="display:none;text-align:center">找不到符合的夢境，換個關鍵字試試，或點「隨機抽一個夢」。</p>
+
+<footer>免責聲明：本站內容為民俗娛樂與自我反思用途，不具科學或醫療效力，非心理診斷。<br>
+傳統說法彙整自民間解夢習俗，現代視角為一般心理學概念的通俗說明；持續困擾請尋求專業協助。<br>
+查詢紀錄與收藏僅存於本機瀏覽器（localStorage），不上傳。</footer>
+</div>
+<script>
+"use strict";
+/* 資料格式：關鍵字|分類|標籤|傳統民俗說法|現代心理視角 */
+var RAW=[
+"蛇|動物|吉|傳統認為夢見蛇主財運與貴人，蛇入懷更被視為添丁之兆。|蛇常象徵轉變與本能，蛻皮意象可能反映你正經歷蛻變或面對被壓抑的慾望。",
+"龍|動物|大吉|夢見龍被視為大吉，主權威、升遷與好運將至。|龍象徵力量與理想自我，可能反映你對成就與掌控感的渴望。",
+"狗|動物|吉|夢見狗主忠誠朋友相助；被狗追則提醒留意口舌是非。|狗常連結忠誠與陪伴，可能反映你對信任關係的感受。",
+"貓|動物|中性|民俗說貓主陰柔與財，黑貓則被附會為不祥，多屬迷信。|貓象徵獨立與直覺，可能反映你想保有個人空間的需求。",
+"老虎|動物|中性|夢見虎主權勢，也提醒提防強勢對手或衝突。|虎象徵原始力量與威脅感，可能對應現實中令你畏懼的人事物。",
+"鳥|動物|吉|夢見鳥飛翔主自由與喜訊，鳥鳴被視為好消息將至。|鳥象徵自由與視野，可能反映你想跳脫現況的心情。",
+"魚|動物|大吉|年年有餘，夢見魚主豐收與財運，抓到大魚尤佳。|魚在潛意識象徵中常與豐盛、情感流動有關。",
+"馬|動物|吉|夢見馬主事業奔騰、馬到成功；落馬則提醒謹慎。|馬象徵動力與野心，可能反映你對速度與成就的追求。",
+"兔子|動物|吉|玉兔主祥瑞，夢見兔子被視為溫和好運與生育之兆。|兔子連結脆弱與繁殖，可能反映你需要被呵護的感受。",
+"蜘蛛|動物|中性|民俗說蜘蛛主喜事（喜蛛），結網象徵經營與等待。|蜘蛛網可能象徵你感到被困住，或正在編織某個計畫。",
+"蝴蝶|動物|吉|莊周夢蝶，夢見蝴蝶主浪漫、蛻變與美好姻緣。|蝴蝶是轉化的經典象徵，可能對應身份或階段的改變。",
+"烏龜|動物|吉|龜主長壽穩重，夢見烏龜被視為福壽與根基穩固。|烏龜象徵緩慢而持久，可能提醒你用自己的步調前進。",
+"豬|動物|吉|夢見豬主財富與福氣，肥豬入門被視為進財。|豬連結豐盛與享樂，可能反映你對物質安穩的渴望。",
+"羊|動物|吉|三羊開泰，夢見羊主吉祥溫和、諸事順遂。|羊象徵溫順與群體歸屬，可能反映你對和諧的重視。",
+"猴子|動物|中性|夢見猴主機靈，也可能提醒提防小人或玩心太重。|猴子象徵玩心與聰明，可能反映你想放鬆、不想太嚴肅。",
+"老鼠|動物|凶|民俗說鼠主耗損與小人，提醒守財與防盜。|老鼠可能象徵隱藏的焦慮，或生活中被忽略的小問題。",
+"螞蟻|動物|中性|夢見螞蟻主勤勞聚財，也可能暗示瑣事纏身。|螞蟻象徵微小而持續的壓力，或團隊合作的議題。",
+"蜜蜂|動物|吉|夢見蜜蜂主勤勞得財、甜蜜收穫；被螫則提醒口舌。|蜜蜂連結生產力與社群，可能反映你對工作成果的期待。",
+"熊|動物|中性|夢見熊主力量與靠山，也提醒面對強敵要沉著。|熊象徵保護與冬眠，可能反映你需要休息與充電。",
+"狼|動物|凶|夢見狼主危機與競爭，提醒提防背叛或群體壓力。|狼象徵野性與群體，可能對應你對歸屬或威脅的感受。",
+"大象|動物|吉|夢見象主穩重福氣，象徵根基厚實、貴人相助。|大象連結記憶與智慧，可能反映你重視經驗與家族。",
+"鯨魚|動物|吉|夢見鯨主宏大機遇與深厚福澤。|鯨魚象徵深層情感與潛意識的巨大力量。",
+"鳳凰|動物|大吉|鳳凰主祥瑞與重生，夢見被視為大吉之兆。|鳳凰象徵浴火重生，可能對應你走出低谷的歷程。",
+"青蛙|動物|吉|蛙鳴主豐年，夢見青蛙被視為財運與生機。|青蛙的變態象徵成長階段的轉換。",
+"蝙蝠|動物|吉|蝠與福同音，民俗視蝙蝠為福氣象徵。|蝙蝠在黑暗中導航，可能象徵你靠直覺摸索前路。",
+"父母|人物|中性|夢見父母主思親與庇佑；父母責罵多被解為提醒自律。|父母意象常連結內在的權威聲音與童年經驗。",
+"已故親人|人物|中性|民俗認為是先人託夢或思念所致，多勸人祭拜懷念。|夢見逝者很常見，常是哀傷歷程與思念的自然表現。",
+"嬰兒|人物|吉|夢見嬰兒主新開始、添丁或新計畫萌芽。|嬰兒象徵脆弱的新事物，可能對應新計畫或新身份。",
+"陌生人|人物|中性|夢見陌生人主新緣分或未知機遇將至。|陌生人常是自己未被認識的面向（陰影）的投影。",
+"前任|人物|中性|民俗少有吉凶斷語，多解為舊情未了或緣分提醒。|夢見前任多與未處理的情緒或當前關係對照有關，未必代表想復合。",
+"老師|人物|中性|夢見老師主受教與考核，提醒虛心學習。|老師象徵權威與評價，可能反映你對被評斷的焦慮。",
+"老闆|人物|中性|夢見老闆主事業壓力，民俗勸人謹言慎行。|可能直接反映工作壓力與權力關係的感受。",
+"朋友|人物|吉|夢見朋友相聚主情誼深厚、貴人相助。|朋友意象可能反映你當下的人際需求與支持系統。",
+"小孩|人物|吉|夢見小孩主童心與希望，也被解為添丁之兆。|小孩可能象徵你內在的童真或想被照顧的部分。",
+"老人|人物|吉|夢見老人主智慧與長壽，仙翁更被視為吉兆。|老人象徵智慧原型，可能反映你尋求指引的心情。",
+"新娘|人物|中性|民俗說夢見婚嫁主喜事，也有人解為生活將有大變動。|婚禮象徵承諾與結合，可能對應你對承諾的態度。",
+"新郎|人物|中性|夢見新郎主姻緣與新階段，單身者被解為桃花將至。|可能反映你對親密關係與承諾的想像或壓力。",
+"警察|人物|中性|夢見警察主秩序與是非，提醒守規矩、避糾紛。|警察象徵內在的規範與良心，或對被抓包的焦慮。",
+"醫生|人物|中性|夢見醫生主健康提醒，民俗勸人留意身體。|可能反映你對健康或被照顧的關注。",
+"明星|人物|吉|夢見明星主名聲與桃花，被視為運勢上升。|明星象徵被看見的渴望，可能反映你想獲得肯定。",
+"仇人|人物|凶|夢見仇人主口舌與衝突，提醒以和為貴。|仇人意象可能投射你內在的衝突或未解的心結。",
+"雙胞胎|人物|吉|夢見雙胞胎主雙喜臨門、好事成雙。|雙胞胎可能象徵內在兩個面向的對話。",
+"孕婦|人物|吉|夢見孕婦主孕育希望、新計畫將成。|懷孕象徵醞釀中的想法或計畫正在成形。",
+"乞丐|人物|中性|民俗解為提醒惜福布施，勿輕視他人。|可能反映你對匱乏或自我價值的擔憂。",
+"神明|人物|大吉|夢見神明被視為庇佑與指引，民俗多勸行善。|神明意象可能連結你的信念、價值與尋求安慰的需求。",
+"下雨|自然|中性|夢見雨主滋潤與財（水為財），暴雨則提醒防災。|雨常象徵情緒釋放，哭泣或壓力宣洩的隱喻。",
+"洪水|自然|凶|夢見洪水主災變與失控，提醒防範損失。|洪水象徵情緒淹沒感，可能反映壓力超出負荷。",
+"地震|自然|凶|夢見地震主根基動搖，提醒留意家庭與事業變動。|地震象徵生活根基被撼動的不安感。",
+"火災|自然|中性|民俗說火主財，夢見火災有人解為旺運，也提醒防火。|火象徵熱情、憤怒或毀滅與重生，視夢中感受而定。",
+"下雪|自然|吉|瑞雪兆豐年，夢見雪主純潔與豐收。|雪象徵冷靜、停滯或情緒的冰封與淨化。",
+"彩虹|自然|大吉|夢見彩虹主好運與希望，雨過天青。|彩虹象徵困境後的希望與整合。",
+"太陽|自然|大吉|夢見太陽主光明、權威與旺運。|太陽象徵意識、活力與父親意象。",
+"月亮|自然|吉|夢見月亮主陰柔、思念與團圓；月圓尤佳。|月亮象徵直覺、情緒週期與母親意象。",
+"星星|自然|吉|夢見星星主希望與貴人，星光璀璨主運勢佳。|星星象徵目標與指引，可能反映你的理想。",
+"大海|自然|中性|夢見海主胸懷與機遇，風浪大則提醒謹慎。|海是潛意識的經典象徵，情緒的深度與廣度。",
+"河流|自然|吉|夢見河流主財源流動、人生順遂。|河流象徵生命流動與時間，可能反映你順流或逆流的感受。",
+"山|自然|吉|夢見山主靠山與根基，登山成功主事業攀升。|山象徵挑戰與目標，登頂與否反映你的信心。",
+"森林|自然|中性|夢見森林主探索與未知，迷路則提醒方向。|森林象徵潛意識深處與迷失感。",
+"花|自然|吉|夢見花開主喜事與桃花，凋謝則提醒珍惜。|花象徵綻放與美，可能對應自我展現的階段。",
+"樹|自然|吉|夢見大樹主根基穩固、家族興旺。|樹象徵成長與生命力，樹根連結根源與安全感。",
+"風|自然|中性|夢見風主變動與消息，狂風提醒防範變故。|風象徵無形的變化與思緒流動。",
+"雷電|自然|中性|夢見雷主威嚴與警醒，民俗視為天意提醒。|雷電象徵突如其來的覺醒或衝擊。",
+"雲|自然|中性|夢見雲主飄忽與思緒，白雲主悠然，烏雲主煩憂。|雲象徵情緒氛圍與不確定性。",
+"瀑布|自然|吉|夢見瀑布主財源滾滾、氣勢如虹。|瀑布象徵情感或能量的大量釋放。",
+"湖|自然|吉|夢見湖水平靜主心境安寧、福澤綿長。|湖象徵內在平靜與情感的映照。",
+"沙漠|自然|凶|夢見沙漠主困頓與缺水，提醒儲備資源。|沙漠象徵情感或靈感的枯竭感。",
+"火山|自然|凶|夢見火山爆發主劇變與衝突將至。|火山象徵壓抑情緒的爆發。",
+"日食|自然|凶|民俗視日食為陰盛陽衰，提醒低調行事。|日食象徵光明被遮蔽，可能反映低潮或自我懷疑。",
+"流星|自然|中性|夢見流星主願望與短暫機遇，許願之兆。|流星象徵稍縱即逝的機會或願望。",
+"鑰匙|物品|吉|夢見鑰匙主開啟機遇、解開難題。|鑰匙象徵解決問題的能力與新階段的入口。",
+"錢|物品|中性|夢見錢主財運；撿錢喜、丟錢憂，多為日有所思。|錢象徵價值與安全感，可能反映財務焦慮或渴望。",
+"金子|物品|大吉|夢見金主富貴與好運，金光閃閃尤佳。|金象徵珍貴的自我價值或目標。",
+"手機|物品|中性|夢見手機遺失或故障，民俗解為溝通受阻。|手機連結聯繫與資訊，可能反映你怕失聯或訊息焦慮。",
+"車子|物品|中性|夢見開車主人生方向；煞車失靈提醒失控風險。|車常象徵人生掌控感，誰在駕駛是關鍵線索。",
+"房子|物品|吉|夢見房子主家運與根基，新房主新階段。|房子是自我的象徵，不同房間對應不同生活面向。",
+"門|物品|中性|夢見門開主機遇，門鎖主阻礙，敲門主訪客將至。|門象徵轉換與界限，可能對應你是否準備好跨出一步。",
+"鏡子|物品|中性|夢見鏡子主自省；鏡破民俗解為關係裂痕提醒。|鏡子象徵自我形象與他人眼中的自己。",
+"衣服|物品|中性|夢見新衣主新形象；衣不蔽體主羞窘與曝光。|衣服象徵外在形象與社會角色。",
+"鞋子|物品|中性|夢見鞋主行程與根基；鞋遺失提醒留意出行。|鞋象徵人生道路與立場，合腳與否反映適配感。",
+"書|物品|吉|夢見書主學識與貴人，讀書主進修有成。|書象徵知識與故事，可能反映你想理解某事。",
+"刀|物品|凶|夢見刀主衝突與決斷，提醒謹慎言行。|刀象徵切割與決斷，可能對應你想切斷某段關係或習慣。",
+"傘|物品|中性|夢見傘主庇護；傘破提醒防範風雨（變故）。|傘象徵保護與界限。",
+"戒指|物品|吉|夢見戒指主承諾與姻緣，遺失則提醒珍惜。|戒指象徵承諾、完整與循環。",
+"項鍊|物品|吉|夢見項鍊主珍貴緣分與財富。|項鍊連結心與表達，可能象徵珍視的關係。",
+"鐘錶|物品|中性|夢見時鐘主時間壓力；停擺民俗解為提醒珍惜。|鐘錶象徵期限與焦慮，可能反映你被時間追趕的感受。",
+"梯子|物品|吉|夢見梯子主步步高升、事業攀登。|梯子象徵進展與層級，可能對應你的目標階梯。",
+"橋|物品|中性|夢見過橋主轉換階段；橋斷提醒謹慎決策。|橋象徵過渡，連接人生兩個階段。",
+"船|物品|中性|夢見船主遠行與機遇；船沉提醒防範損失。|船象徵在情緒之海航行的人生載具。",
+"飛機|物品|吉|夢見飛機主遠行、升遷與視野開展。|飛機象徵快速提升與逃離現況的渴望。",
+"火車|物品|中性|夢見火車主人生軌道；錯過班次主怕落後。|火車象徵既定路線與集體節奏，可能反映你怕跟不上的焦慮。",
+"禮物|物品|吉|夢見收禮主喜事與貴人，送禮主情誼。|禮物象徵被珍視或想表達的心意。",
+"棺材|物品|吉|棺與官諧音，民俗反解為升官發財之兆。|棺材象徵結束與埋藏，可能對應你想放下某事。",
+"蠟燭|物品|中性|夢見燭光主希望與祈福；熄滅提醒留意健康。|蠟燭象徵微光與專注，可能反映你在黑暗中尋找方向。",
+"燈|物品|吉|夢見燈亮主光明與前途；燈滅提醒謹慎。|燈象徵覺察與指引。",
+"飛翔|動作|吉|夢見飛主自由與升遷，飛得高主志向遠大。|飛翔常與自由感、超越限制或逃避現實有關。",
+"墜落|動作|凶|夢見墜落主失控與不安，民俗提醒謹慎行事。|墜落是常見夢境，可能與焦慮、失控感或入睡時的身體反應有關。",
+"被追趕|動作|凶|夢見被追主壓力與逃避，提醒面對問題。|被追趕常象徵你正在迴避的情緒、責任或衝突。",
+"考試|動作|中性|夢見考試主考核壓力；答不出來主怕失敗。|考試夢非常普遍，多反映自我評價與表現焦慮，未必與真考試有關。",
+"遲到|動作|中性|夢見遲到主怕錯失機遇，提醒提早準備。|遲到象徵時間焦慮與怕讓人失望。",
+"迷路|動作|中性|夢見迷路主方向未明，提醒釐清目標。|迷路可能反映人生方向的不確定感。",
+"游泳|動作|吉|夢見游泳主如魚得水；溺水則提醒情緒負荷。|游泳象徵在情緒中自處的能力。",
+"跑步|動作|中性|夢見跑步主追趕目標；跑不動主力不從心。|跑步可能反映你追趕進度或想逃離的感受。",
+"跳舞|動作|吉|夢見跳舞主喜悅與社交運佳。|跳舞象徵表達與身體的自由。",
+"唱歌|動作|吉|夢見唱歌主心情愉悅、名聲漸起。|唱歌象徵自我表達與被聽見的渴望。",
+"哭泣|動作|中性|民俗說夢中哭、醒來笑，哭主宣洩與轉運。|夢中哭泣常是情緒釋放，醒來可能反而輕鬆。",
+"大笑|動作|中性|民俗說夢笑主喜事，也有人解為提醒收斂。|大笑可能反映釋放或掩飾不安。",
+"打架|動作|凶|夢見打架主衝突與口舌，提醒以和為貴。|打架象徵內在衝突或現實人際張力。",
+"結婚|動作|中性|夢見結婚主人生新階段，也被解為變動之兆。|結婚象徵結合與承諾，可能對應工作或關係的結合。",
+"離婚|動作|中性|民俗少斷吉凶，多解為關係或合作將調整。|可能反映你對分離、自由或關係品質的思考。",
+"搬家|動作|中性|夢見搬家主生活變動與新環境。|搬家象徵身份與生活階段的轉換。",
+"旅行|動作|吉|夢見旅行主開闊視野、機遇在遠方。|旅行象徵探索自我與人生旅程。",
+"爬山|動作|吉|夢見爬山主克服困難；登頂主成功在望。|爬山象徵追求目標的歷程與毅力。",
+"撿錢|動作|吉|夢見撿錢主意外之財與好運。|撿錢可能反映你對機會與價值的期待。",
+"丟東西|動作|中性|夢見遺失主怕失去，提醒保管重要事物。|遺失常象徵怕失去身份、關係或機會的焦慮。",
+"掉牙齒|身體|中性|民俗說掉牙主家人健康提醒，多屬迷信附會。|掉牙是非常常見的夢，可能與外貌焦慮、溝通困難或壓力有關。",
+"頭髮|身體|中性|夢見長髮主魅力；掉髮主煩憂與損耗提醒。|頭髮連結自我形象與力量感。",
+"眼睛|身體|中性|夢見眼睛主洞察；眼睛受傷提醒留意是非。|眼睛象徵看見與被看見，可能對應覺察議題。",
+"手|身體|中性|夢見手主能力與掌握；手受傷提醒量力而為。|手象徵行動力與掌控感。",
+"腳|身體|中性|夢見腳主根基與行程；腳傷提醒出行謹慎。|腳象徵立場與前進的基礎。",
+"流血|身體|凶|民俗說血主災，提醒留意健康與安全。|流血可能象徵情緒受傷或能量流失的感受。",
+"懷孕|身體|吉|夢見懷孕主孕育新計畫、好事將成。|懷孕象徵醞釀中的想法、計畫或新身份。",
+"生病|身體|中性|夢見生病主健康提醒，民俗勸人保重。|可能反映你對健康的擔憂或需要休息的訊號。",
+"裸體|身體|中性|夢見裸體主羞窘與曝光，提醒謹言慎行。|裸體夢常與怕被看穿、脆弱感或真誠表達有關。",
+"變老|身體|中性|夢見變老主歲月提醒，珍惜當下。|可能反映你對時間流逝與人生階段的感受。",
+"長高|身體|吉|夢見長高主成長與突破，事業更上層樓。|長高象徵能力與自信的增長。",
+"傷口|身體|中性|夢見傷口主舊傷未癒，提醒療癒身心。|傷口可能象徵未處理的情緒創傷。",
+"心臟|身體|中性|夢見心跳主情感波動，提醒留意情緒與健康。|心臟象徵情感核心與生命力。",
+"臉|身體|中性|夢見臉主面子與形象；臉變形主自我認同議題。|臉象徵身份與他人眼中的自己。",
+"背部|身體|中性|夢見背主承擔；背痛主負擔過重提醒。|背象徵你默默承擔的責任與壓力。",
+"學校|場所|中性|夢見學校主學習與考核，回到教室主舊課題重現。|學校常連結被評價的經驗與成長課題。",
+"醫院|場所|中性|夢見醫院主健康與療癒，提醒保重身體。|醫院象徵需要被照顧或修復的感受。",
+"寺廟|場所|吉|夢見寺廟主心靈平靜、神明庇佑。|寺廟象徵內在的安寧與信念寄託。",
+"墳墓|場所|中性|民俗說夢見墳墓主思親或結束舊事，忌諱多屬迷信。|墳墓象徵結束、埋藏與哀傷歷程。",
+"市場|場所|中性|夢見市場主熱鬧與交易，也提醒防範紛擾。|市場象徵選擇眾多與價值交換。",
+"辦公室|場所|中性|夢見辦公室主工作壓力延續到夢中。|多直接反映工作情境與未完成的任務感。",
+"老家|場所|中性|夢見老家主思鄉與根源，提醒不忘本。|老家象徵童年、根源與安全感的來源。",
+"海邊|場所|吉|夢見海邊主心胸開闊、假期運佳。|海邊是意識與潛意識的交界象徵。",
+"山頂|場所|吉|夢見山頂主登高望遠、成就在望。|山頂象徵目標達成與視野開展。",
+"洞穴|場所|中性|夢見洞穴主探索內心；被困主困境提醒。|洞穴象徵潛意識深處與退隱需求。",
+"監獄|場所|凶|夢見監獄主束縛與限制，提醒守法自律。|監獄象徵感到被困住、受制於人或規則。",
+"機場|場所|中性|夢見機場主等待與轉換；錯過班機主怕錯失。|機場象徵人生轉運站與不確定性。",
+"車站|場所|中性|夢見車站主人生抉擇與等待時機。|車站象徵選擇方向與過渡期。",
+"圖書館|場所|吉|夢見圖書館主求知與智慧累積。|圖書館象徵知識寶庫與自我探索。",
+"廚房|場所|吉|夢見廚房主家運與滋養，灶火旺主興旺。|廚房象徵滋養、創造與家庭核心。",
+"浴室|場所|中性|夢見浴室主清潔與隱私；水溢主情緒滿溢。|浴室象徵淨化與私密的情緒處理。",
+"花園|場所|吉|夢見花園主美好生活與心靈滋養。|花園象徵內在的培育與成長空間。",
+"廢墟|場所|中性|夢見廢墟主舊事已逝，提醒重建新局。|廢墟象徵過去的殘骸與重建的可能。",
+"城堡|場所|吉|夢見城堡主穩固與夢想實現。|城堡象徵理想自我與防禦。",
+"迷宮|場所|中性|夢見迷宮主困惑與尋找出口。|迷宮象徵複雜情境中尋找方向的歷程。",
+"吃飯|食物|吉|夢見吃飯主福氣與滿足；與家人吃主團圓。|吃飯象徵被滋養與滿足感。",
+"水果|食物|吉|夢見水果主豐收與健康，甜果主喜事。|水果象徵成果與甜美的收穫。",
+"蛋糕|食物|吉|夢見蛋糕主慶祝與喜事將至。|蛋糕象徵獎勵與慶祝自我的需求。",
+"麵包|食物|中性|夢見麵包主基本需求與溫飽。|麵包象徵基本安全感與日常滋養。",
+"酒|食物|中性|夢見飲酒主歡聚；醉酒提醒節制。|酒象徵放鬆、慶祝或逃避，視夢境感受而定。",
+"茶|食物|吉|夢見喝茶主清心與貴人談心。|茶象徵平靜與沉澱。",
+"咖啡|食物|中性|夢見咖啡主提神與忙碌生活。|咖啡可能反映你對清醒與效率的依賴。",
+"糖果|食物|吉|夢見糖果主甜蜜與童心、好運。|糖果象徵小確幸與獎勵。",
+"辣椒|食物|中性|夢見辣椒主刺激與口舌，提醒說話留三分。|辣椒象徵強烈情緒或刺激的體驗。",
+"魚料理|食物|吉|夢見吃魚主年年有餘、富足。|與豐盛與被滋養有關。",
+"餃子|食物|吉|餃子形似元寶，夢見主招財進寶。|餃子連結節慶、團圓與家族記憶。",
+"湯圓|食物|吉|夢見湯圓主團圓圓滿。|湯圓象徵完整與團聚的渴望。",
+"冰淇淋|食物|吉|夢見冰淇淋主甜蜜消暑、心情愉悅。|冰淇淋象徵短暫的愉悅與童心。",
+"巧克力|食物|吉|夢見巧克力主浪漫與甜蜜緣分。|巧克力象徵愛與獎勵。",
+"生肉|食物|凶|民俗說夢見生肉主血光提醒，多屬附會。|生肉可能象徵原始慾望或未處理的情緒。"
+];
+var CATS=["全部","動物","人物","自然","物品","動作","身體","場所","食物"];
+var DREAMS=RAW.map(function(line){var p=line.split("|");return{keyword:p[0],category:p[1],tag:p[2],folk:p[3],psych:p[4]};});
+DREAMS.forEach(function(d){
+ d.related=DREAMS.filter(function(o){return o.category===d.category&&o.keyword!==d.keyword;}).slice(0,4).map(function(o){return o.keyword;});
+});
+function search(q,cat){
+ q=(q||"").trim();
+ return DREAMS.filter(function(d){
+   if(cat&&cat!=="全部"&&d.category!==cat)return false;
+   if(!q)return true;
+   return d.keyword.indexOf(q)>=0||d.folk.indexOf(q)>=0||d.psych.indexOf(q)>=0||d.category.indexOf(q)>=0;
+ });
+}
+function byKeyword(k){for(var i=0;i<DREAMS.length;i++)if(DREAMS[i].keyword===k)return DREAMS[i];return null;}
+function randomDream(rng){rng=rng||Math.random;return DREAMS[Math.floor(rng()*DREAMS.length)];}
+/* localStorage */
+var store={
+ get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},
+ set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+};
+function pushHistory(k){
+ var h=store.get("dream-history",[]).filter(function(x){return x!==k;});
+ h.unshift(k);h=h.slice(0,10);store.set("dream-history",h);return h;
+}
+function toggleFav(k){
+ var f=store.get("dream-favs",[]);
+ if(f.indexOf(k)>=0)f=f.filter(function(x){return x!==k;});else f.unshift(k);
+ store.set("dream-favs",f);return f;
+}
+function isFav(k){return store.get("dream-favs",[]).indexOf(k)>=0;}
+/* UI */
+var $=function(id){return document.getElementById(id);};
+var curCat="全部",curDetail=null;
+function tagCls(t){return t==="大吉"||t==="吉"?"good":t==="凶"?"bad":"mid";}
+$("chips").innerHTML=CATS.map(function(c){return "<button class='chip"+(c===curCat?" on":"")+"' data-c='"+c+"'>"+c+"</button>";}).join("");
+document.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){
+ curCat=b.getAttribute("data-c");
+ document.querySelectorAll(".chip").forEach(function(x){x.classList.toggle("on",x===b);});
+ renderList();
+});});
+function renderList(){
+ var res=search($("q").value,curCat);
+ $("count").textContent="　共 "+DREAMS.length+" 個夢境關鍵字，目前顯示 "+res.length+" 個";
+ $("empty").style.display=res.length?"none":"block";
+ $("list").innerHTML=res.map(function(d){
+   return "<button class='item' data-k='"+d.keyword+"'><b>"+d.keyword+"</b> <span class='tag "+tagCls(d.tag)+"'>"+d.tag+"</span>"+
+   "<small>"+d.category+"・"+d.folk.slice(0,34)+"…</small></button>";
+ }).join("");
+ document.querySelectorAll(".item").forEach(function(b){b.addEventListener("click",function(){showDetail(b.getAttribute("data-k"));});});
+}
+function renderSide(){
+ var h=store.get("dream-history",[]),f=store.get("dream-favs",[]);
+ $("history").innerHTML=h.length?"<span class='muted'>🕘 最近查詢：</span>"+h.map(function(k){return "<button data-k='"+k+"'>"+k+"</button>";}).join(""):"";
+ $("favs").innerHTML=f.length?"<span class='muted'>⭐ 我的收藏：</span>"+f.map(function(k){return "<button data-k='"+k+"'>"+k+"</button>";}).join(""):"";
+ document.querySelectorAll("#history button,#favs button").forEach(function(b){b.addEventListener("click",function(){showDetail(b.getAttribute("data-k"));});});
+}
+function showDetail(k){
+ var d=byKeyword(k);if(!d)return;curDetail=d;pushHistory(k);renderSide();
+ var fav=isFav(k);
+ $("detail").style.display="block";
+ $("detail").innerHTML="<h2>🌙 夢見「"+d.keyword+"」 <span class='tag "+tagCls(d.tag)+"'>"+d.tag+"</span></h2>"+
+ "<p class='muted'>分類："+d.category+"</p>"+
+ "<h3>🏮 傳統民俗說法</h3><p style='line-height:1.8'>"+d.folk+"</p>"+
+ "<h3>🧠 現代心理視角</h3><p style='line-height:1.8'>"+d.psych+"</p>"+
+ "<p class='muted'>提醒：以上為娛樂與自我反思參考，非心理診斷；夢境感受比吉凶標籤更值得留意。</p>"+
+ "<button id='favbtn'>"+(fav?"⭐ 已收藏（點按取消）":"☆ 加入收藏")+"</button>"+
+ "<div class='rel'><span class='muted'>相關夢境：</span>"+d.related.map(function(r){return "<button data-k='"+r+"'>"+r+"</button>";}).join("")+"</div>";
+ $("favbtn").addEventListener("click",function(){toggleFav(k);showDetail(k);});
+ document.querySelectorAll(".rel button").forEach(function(b){b.addEventListener("click",function(){showDetail(b.getAttribute("data-k"));});});
+ if($("detail").scrollIntoView)$("detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("q").addEventListener("input",renderList);
+$("random").addEventListener("click",function(){showDetail(randomDream().keyword);});
+renderList();renderSide();
+window.__app={DREAMS:DREAMS,CATS:CATS,search:search,byKeyword:byKeyword,randomDream:randomDream,
+ pushHistory:pushHistory,toggleFav:toggleFav,isFav:isFav,showDetail:showDetail};
+</script></body></html>
